@@ -1,0 +1,196 @@
+@site = http://localhost:5018
+
+### ===========================================
+### LOCALIZATION DEMO - ASP.NET Web API
+### ===========================================
+
+### 1. Test Culture Detection - Default (English)
+GET {{site}}/api/users/cultures
+Accept: application/json
+
+### 2. Test Culture Detection - Ukrainian via Query Parameter
+GET {{site}}/api/users/cultures?culture=uk-UA
+Accept: application/json
+
+### 3. Test Culture Detection - Polish via Query Parameter
+GET {{site}}/api/users/cultures?culture=pl-PL
+Accept: application/json
+
+### 4. Test Culture Detection - Ukrainian via Custom Header
+GET {{site}}/api/users/cultures
+Accept: application/json
+X-Culture: uk-UA
+
+### 5. Test Culture Detection - Polish via Accept-Language Header
+GET {{site}}/api/users/cultures
+Accept: application/json
+Accept-Language: pl-PL,pl;q=0.9,en;q=0.8
+
+### ===========================================
+### PRODUCTS API - Localization Examples
+### ===========================================
+
+### 6. Get All Products - English (default)
+GET {{site}}/api/products
+Accept: application/json
+
+### 7. Get All Products - Ukrainian
+GET {{site}}/api/products?culture=uk-UA
+Accept: application/json
+
+### 8. Get All Products - Polish
+GET {{site}}/api/products?culture=pl-PL
+Accept: application/json
+
+### 9. Get Product by ID - Ukrainian
+GET {{site}}/api/products/1?culture=uk-UA
+Accept: application/json
+
+### 10. Get Non-existent Product - Ukrainian (Error Message)
+GET {{site}}/api/products/999?culture=uk-UA
+Accept: application/json
+
+### 11. Create Product - English
+POST {{site}}/api/products
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "New Laptop",
+  "description": "Gaming laptop with RTX graphics",
+  "price": 1299.99
+}
+
+### 12. Create Product - Ukrainian
+POST {{site}}/api/products?culture=uk-UA
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Новий ноутбук",
+  "description": "Ігровий ноутбук з RTX графікою",
+  "price": 1299.99
+}
+
+### 13. Create Product - Invalid Data (Ukrainian Error)
+POST {{site}}/api/products?culture=uk-UA
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "",
+  "description": "Test",
+  "price": -100
+}
+
+### 14. Update Product - Polish
+PUT {{site}}/api/products/1?culture=pl-PL
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Zaktualizowany laptop",
+  "price": 899.99
+}
+
+### 15. Delete Product - Ukrainian
+DELETE {{site}}/api/products/2?culture=uk-UA
+Accept: application/json
+
+### ===========================================
+### USERS API - Localization Examples
+### ===========================================
+
+### 16. Get All Users - English
+GET {{site}}/api/users
+Accept: application/json
+
+### 17. Get All Users - Ukrainian
+GET {{site}}/api/users
+Accept: application/json
+X-Culture: uk-UA
+
+### 18. Get User by ID - Polish
+GET {{site}}/api/users/1
+Accept: application/json
+Accept-Language: pl-PL,pl;q=0.9
+
+### 19. Create User - Ukrainian
+POST {{site}}/api/users?culture=uk-UA
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Олександр Шевченко",
+  "email": "oleksandr@example.com",
+  "preferredLanguage": "uk-UA"
+}
+
+### 20. Create User - Invalid Email (Polish Error)
+POST {{site}}/api/users?culture=pl-PL
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Jan Nowak",
+  "email": "invalid-email",
+  "preferredLanguage": "pl-PL"
+}
+
+### ===========================================
+### WEATHER API - Localization Examples
+### ===========================================
+
+### 21. Get Weather Forecast - English
+GET {{site}}/api/weather/forecast
+Accept: application/json
+
+### 22. Get Weather Forecast - Ukrainian
+GET {{site}}/api/weather/forecast?culture=uk-UA&days=7
+Accept: application/json
+
+### 23. Get Weather Forecast - Polish
+GET {{site}}/api/weather/forecast?culture=pl-PL&days=3
+Accept: application/json
+
+### 24. Get Current Weather - Ukrainian
+GET {{site}}/api/weather/current?culture=uk-UA
+Accept: application/json
+
+### 25. Get Weather Conditions - Polish
+GET {{site}}/api/weather/conditions?culture=pl-PL
+Accept: application/json
+
+### 26. Get Localization Demo - Ukrainian
+GET {{site}}/api/weather/localization-demo?culture=uk-UA
+Accept: application/json
+
+### 27. Get Localization Demo - Polish
+GET {{site}}/api/weather/localization-demo?culture=pl-PL
+Accept: application/json
+
+### ===========================================
+### COOKIE-BASED CULTURE TESTING
+### ===========================================
+
+### 28. Set Culture via Query (creates cookie)
+GET {{site}}/api/users/cultures?culture=uk-UA
+Accept: application/json
+
+### 29. Test Cookie Persistence (should use Ukrainian from cookie)
+GET {{site}}/api/weather/current
+Accept: application/json
+
+### ===========================================
+### ERROR HANDLING - Localization Examples
+### ===========================================
+
+### 30. Bad Request - Ukrainian
+GET {{site}}/api/weather/forecast?culture=uk-UA&days=20
+Accept: application/json
+
+### 31. Not Found - Polish
+GET {{site}}/api/products/999?culture=pl-PL
+Accept: application/json
+
+###
